@@ -1,3 +1,15 @@
 .env
-.venv
-.idea
+.venv/
+
+.idea/
+.claude/
+.mcp.json
+
+__pycache__/
+*.pyc
+
+build/
+*.egg-info/
+*.obj
+*.lib
+*.exp
