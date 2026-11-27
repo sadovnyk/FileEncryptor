@@ -1,0 +1,13 @@
+# Залежності застосунку FileEncryptor (версії зафіксовані для відтворюваності).
+
+# Графічний інтерфейс. Гілка 5.2.x — та сама, що й у Password Manager.
+customtkinter==5.2.2
+
+# Драйвер PostgreSQL (psycopg 3). [binary] містить готову libpq для Windows,
+# тому не потрібно окремо встановлювати клієнтські бібліотеки PostgreSQL.
+psycopg[binary]==3.3.9
+
+# Читання параметрів підключення з файлу .env.
+python-dotenv==1.2.4
+
+pybind11
