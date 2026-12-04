@@ -1,9 +1,9 @@
-"""Кольори та шрифти інтерфейсу (палітра з Password Manager)."""
+"""Interface colors and fonts (palette from Password Manager)."""
 
-ACCENT = "#C9A0DC"           # фіолетовий
+ACCENT = "#C9A0DC"           # purple
 ACCENT_HOVER = "#d9b2eb"
-ACCENT_TEXT = "#1a1d21"      # темний текст
-ACCENT_DEEP = "#83499e"      # вибраний сегмент перемикача, виділений рядок таблиці
+ACCENT_TEXT = "#1a1d21"      # dark text
+ACCENT_DEEP = "#83499e"      # selected switch segment, selected table row
 DANGER = "#FF4D6D"
 SUCCESS = "#2fa572"
 
@@ -13,8 +13,8 @@ BORDER = "gray25"
 HOVER = "gray20"
 
 WINDOW_BG = "gray14"
-SURFACE = "gray17"           # бічне меню
-SURFACE_RAISED = "gray20"    # таблиця
+SURFACE = "gray17"           # sidebar
+SURFACE_RAISED = "gray20"    # table
 TABLE_ROW_ALT = "gray22"
 
 FONT_FAMILY = "Roboto"

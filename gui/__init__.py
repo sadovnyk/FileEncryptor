@@ -1,1 +1,1 @@
-"""Графічний інтерфейс FileEncryptor (CustomTkinter). Лише віджети та взаємодія з користувачем."""
+"""FileEncryptor graphical interface (CustomTkinter). Only widgets and user interaction."""

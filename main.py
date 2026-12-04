@@ -1,4 +1,4 @@
-"""Точка входу: створення таблиці історії і запуск графічного інтерфейсу."""
+"""Entry point: creates the history table and launches the graphical interface."""
 
 from database.operations import init_db
 from gui.app import App

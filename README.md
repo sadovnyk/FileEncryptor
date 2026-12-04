@@ -1,60 +1,60 @@
 # FileEncryptor
 
-Десктопний застосунок для шифрування та розшифрування файлів паролем. Криптографічне ядро (AES-192 у режимі CTR) написане на C++ і підключене до Python через pybind11, графічний інтерфейс зроблено на CustomTkinter, а історія операцій зберігається в PostgreSQL.
+A desktop application for encrypting and decrypting files with a password. The cryptographic core (AES-192 in CTR mode) is written in C++ and connected to Python via pybind11, the graphical interface is built with CustomTkinter, and the operation history is stored in PostgreSQL.
 
-Курсова робота.
+Coursework project.
 
-## Можливості
+## Features
 
-- шифрування будь-якого файлу (до 350 МіБ) у формат `.fenc` і розшифрування назад;
-- ключ виводиться з пароля через PBKDF2-HMAC-SHA256 (600 000 ітерацій, випадкова сіль);
-- перевірка цілісності через HMAC-SHA256: якщо пароль неправильний або файл пошкоджено, розшифрування не починається;
-- обробка частинами по 1 МБ з індикатором прогресу;
-- історія операцій із фільтром за типом і сортуванням за датою;
-- статистика: кількість операцій, обсяг оброблених даних, середня тривалість.
+- encryption of any file (up to 350 MiB) into the `.fenc` format and decryption back;
+- the key is derived from the password with PBKDF2-HMAC-SHA256 (600,000 iterations, random salt);
+- integrity check with HMAC-SHA256: if the password is wrong or the file is corrupted, decryption does not start;
+- processing in 1 MB chunks with a progress indicator;
+- operation history with filtering by type and sorting by date;
+- statistics: number of operations, amount of processed data, average duration.
 
-## Технології
+## Technologies
 
-| Частина | Що використано |
+| Part | Used |
 |---|---|
-| Криптоядро | C++17, власна реалізація AES-192 і CTR |
-| Зв'язка C++ ↔ Python | pybind11 |
-| Інтерфейс | Python 3.14, CustomTkinter |
-| База даних | PostgreSQL, psycopg 3 |
-| Конфігурація | python-dotenv (`.env`) |
+| Crypto core | C++17, own implementation of AES-192 and CTR |
+| C++ ↔ Python binding | pybind11 |
+| Interface | Python 3.14, CustomTkinter |
+| Database | PostgreSQL, psycopg 3 |
+| Configuration | python-dotenv (`.env`) |
 
-## Структура проєкту
+## Project structure
 
 ```
 FileEncryptor/
-├── cpp/                  # C++-ядро: AES-192, режим CTR, прив'язки pybind11
+├── cpp/                  # C++ core: AES-192, CTR mode, pybind11 bindings
 ├── crypto/
-│   ├── file_cipher.py    # формат .fenc: PBKDF2 + AES-192 CTR + HMAC
-│   └── aes_core*.pyd     # зібраний модуль C++-ядра
+│   ├── file_cipher.py    # .fenc format: PBKDF2 + AES-192 CTR + HMAC
+│   └── aes_core*.pyd     # built C++ core module
 ├── database/
-│   └── operations.py     # таблиця історії, запис, вибірка, статистика
-├── gui/                  # вікно застосунку та його вкладки
-├── config.py             # ліміт розміру файлу, параметри БД
-├── main.py               # точка входу
-└── setup.py              # збирання C++-ядра
+│   └── operations.py     # history table, insert, select, statistics
+├── gui/                  # application window and its tabs
+├── config.py             # file size limit, database parameters
+├── main.py               # entry point
+└── setup.py              # C++ core build
 ```
 
-## Формат файлу `.fenc`
+## `.fenc` file format
 
-| Поле | Розмір |
+| Field | Size |
 |---|---|
-| Сигнатура `FENC` | 4 байти |
-| Версія формату | 1 байт |
-| Сіль для PBKDF2 | 16 байтів |
-| Nonce для CTR | 12 байтів |
-| Зашифровані дані | розмір вихідного файлу |
-| HMAC-SHA256 (заголовок + дані) | 32 байти |
+| Signature `FENC` | 4 bytes |
+| Format version | 1 byte |
+| PBKDF2 salt | 16 bytes |
+| CTR nonce | 12 bytes |
+| Encrypted data | size of the original file |
+| HMAC-SHA256 (header + data) | 32 bytes |
 
-## Встановлення та запуск
+## Installation and running
 
-Потрібні Windows, Python 3.14 і PostgreSQL.
+Requires Windows, Python 3.14 and PostgreSQL.
 
-1. Клонувати репозиторій і створити віртуальне оточення:
+1. Clone the repository and create a virtual environment:
 
    ```bash
    git clone https://github.com/sadovnyk/FileEncryptor.git
@@ -64,7 +64,7 @@ FileEncryptor/
    pip install -r requirements.txt
    ```
 
-2. Створити в PostgreSQL базу та користувача, скопіювати `.env.example` у `.env` і вписати свої дані підключення:
+2. Create a database and a user in PostgreSQL, copy `.env.example` to `.env` and fill in your connection details:
 
    ```
    DB_HOST=localhost
@@ -75,19 +75,19 @@ FileEncryptor/
    DB_CONNECT_TIMEOUT=3
    ```
 
-   Таблиця `operations` створюється автоматично під час першого запуску.
+   The `operations` table is created automatically on the first run.
 
-3. Запустити застосунок:
+3. Run the application:
 
    ```bash
    python main.py
    ```
 
-Без доступної бази даних шифрування працює, але історія та статистика не зберігаються.
+Without an available database, encryption still works, but history and statistics are not saved.
 
-## Збирання C++-ядра
+## Building the C++ core
 
-У репозиторії вже є зібраний модуль `crypto/aes_core.cp314-win_amd64.pyd`. Щоб перезібрати його (наприклад, для іншої версії Python), потрібен Microsoft Visual C++ Build Tools:
+The repository already contains the built module `crypto/aes_core.cp314-win_amd64.pyd`. To rebuild it (for example, for a different Python version), you need Microsoft Visual C++ Build Tools:
 
 ```bash
 pip install -r requirements-build.txt

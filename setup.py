@@ -1,4 +1,4 @@
-"""Збирання C++-ядра у Python-модуль crypto/aes_core*.pyd (pybind11 + MSVC).
+"""Builds the C++ core into the Python module crypto/aes_core*.pyd (pybind11 + MSVC).
 """
 from pybind11.setup_helpers import Pybind11Extension
 from setuptools import setup

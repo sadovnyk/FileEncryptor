@@ -1,4 +1,4 @@
-"""Головне вікно FileEncryptor: бічне меню та три вкладки."""
+"""FileEncryptor main window: sidebar and three tabs."""
 
 import customtkinter as ctk
 
@@ -7,11 +7,11 @@ from gui.encryption_view import EncryptionView
 from gui.history_view import HistoryView
 from gui.statistics_view import StatisticsView
 
-# (ключ, підпис у меню, клас вкладки)
+# (key, menu label, tab class)
 NAVIGATION = (
-    ("encryption", "Зашифрування / розшифрування", EncryptionView),
-    ("history", "Історія", HistoryView),
-    ("statistics", "Статистика", StatisticsView),
+    ("encryption", "Encryption / decryption", EncryptionView),
+    ("history", "History", HistoryView),
+    ("statistics", "Statistics", StatisticsView),
 )
 
 
@@ -26,7 +26,7 @@ class App(ctk.CTk):
 
         sidebar = ctk.CTkFrame(self, width=290, corner_radius=16, fg_color=theme.SURFACE)
         sidebar.grid(row=0, column=0, sticky="nsw", padx=(20, 10), pady=20)
-        sidebar.pack_propagate(False)  # меню не стискається до ширини кнопок
+        sidebar.pack_propagate(False)  # the sidebar does not shrink to the buttons' width
         ctk.CTkLabel(sidebar, text="FileEncryptor", font=theme.FONT_APP_TITLE, text_color=theme.TEXT_MAIN).pack(
             anchor="w", padx=20, pady=(24, 0))
         ctk.CTkLabel(sidebar, text="AES-192 CTR", font=theme.FONT_SMALL, text_color=theme.ACCENT).pack(
@@ -45,7 +45,7 @@ class App(ctk.CTk):
         self.show_view("encryption")
 
     def show_view(self, key: str) -> None:
-        """Показує вибрану вкладку, підсвічує її кнопку; історія й статистика при цьому оновлюються."""
+        """Shows the selected tab and highlights its button; history and statistics are refreshed on the way."""
         for name, view in self.views.items():
             view.pack_forget()
             selected = name == key

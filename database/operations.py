@@ -1,4 +1,4 @@
-"""Історія операцій у PostgreSQL (psycopg 3): створення таблиці, запис, вибірка, статистика, очищення.
+"""Operation history in PostgreSQL (psycopg 3): table creation, insert, select, statistics, clearing.
 
 """
 
@@ -33,7 +33,7 @@ FROM operations
 
 
 def init_db() -> None:
-    """Створює таблицю, якщо її ще немає."""
+    """Creates the table if it does not exist yet."""
     with psycopg.connect(**DB_PARAMS) as conn:
         conn.execute(CREATE_TABLE_SQL)
 
@@ -49,7 +49,7 @@ def add_operation(file_name: str, operation_type: str, file_size: int, duration_
 
 
 def get_history(operation_type: str | None = None, newest_first: bool = True) -> list[tuple]:
-    """Останні 1000 записів: (created_at, file_name, operation_type, file_size_bytes, duration_ms, status).
+    """Last 1000 records: (created_at, file_name, operation_type, file_size_bytes, duration_ms, status).
     """
     query = "SELECT created_at, file_name, operation_type, file_size_bytes, duration_ms, status FROM operations"
     params: tuple = ()
@@ -62,7 +62,7 @@ def get_history(operation_type: str | None = None, newest_first: bool = True) ->
 
 
 def get_statistics() -> tuple:
-    """(усього, успішних шифрувань, успішних розшифрувань, помилок, байтів, середня тривалість у мс або None)."""
+    """(total, successful encryptions, successful decryptions, errors, bytes, average duration in ms or None)."""
     with psycopg.connect(**DB_PARAMS) as conn:
         return conn.execute(STATISTICS_SQL).fetchone()
 

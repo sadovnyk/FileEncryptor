@@ -1,17 +1,17 @@
-"""Форматування чисел для показу в інтерфейсі (розмір файлу, тривалість).
+"""Number formatting for display in the interface (file size, duration).
 
-Окремий модуль, бо ці функції знадобляться також у вкладках «Історія» та «Статистика».
+A separate module because these functions are also used in the "History" and "Statistics" tabs.
 """
 
 from __future__ import annotations
 
-_UNITS = ("Б", "КіБ", "МіБ", "ГіБ")
+_UNITS = ("B", "KiB", "MiB", "GiB")
 
 
 def format_size(size_bytes: int) -> str:
-    """1536 → «1.50 КіБ». Двійкові одиниці (1 КіБ = 1024 Б), як і ліміт 350 МіБ."""
+    """1536 → "1.50 KiB". Binary units (1 KiB = 1024 B), like the 350 MiB limit."""
     if size_bytes < 1024:
-        return f"{size_bytes} Б"
+        return f"{size_bytes} B"
     value = float(size_bytes)
     unit_index = 0
     while value >= 1024 and unit_index < len(_UNITS) - 1:
@@ -21,8 +21,8 @@ def format_size(size_bytes: int) -> str:
 
 
 def format_duration(seconds: float) -> str:
-    """0.4321 → «0.43 с»; 75.5 → «1 хв 15.5 с»."""
+    """0.4321 → "0.43 s"; 75.5 → "1 min 15.5 s"."""
     if seconds < 60:
-        return f"{seconds:.2f} с"
+        return f"{seconds:.2f} s"
     minutes, rest = divmod(seconds, 60)
-    return f"{int(minutes)} хв {rest:.1f} с"
+    return f"{int(minutes)} min {rest:.1f} s"

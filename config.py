@@ -1,4 +1,4 @@
-"""Налаштування FileEncryptor: ліміт розміру файлу та параметри PostgreSQL з файлу .env.
+"""FileEncryptor settings: file size limit and PostgreSQL parameters from the .env file.
 """
 
 import os
@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
-# Максимальний розмір файлу для зашифрування — 350 МіБ.
+# Maximum file size for encryption: 350 MiB.
 MAX_FILE_SIZE = 350 * 1024 * 1024
 
 DB_PARAMS = {

@@ -89,7 +89,7 @@ namespace AES192 {
 
     static void MixColumns(uint8_t state[BLOCK_SIZE]) {
         for (int col = 0; col < 4; ++col) {
-            int i = col * 4;
+            int i = col * 4; // index of the column's first byte
 
             uint8_t a = state[i];
             uint8_t b = state[i + 1];
@@ -114,7 +114,7 @@ namespace AES192 {
 
         int generated = KEY_SIZE;
         int rconIndex = 1;
-        uint8_t temp[4];
+        uint8_t temp[4]; // temporary four-byte word.
 
         while (generated < ROUND_KEY_SIZE) {
             for (int i = 0; i < 4; ++i) {

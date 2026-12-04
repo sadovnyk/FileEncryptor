@@ -1,1 +1,1 @@
-"""Шар бази даних: підключення до PostgreSQL, історія операцій, статистика."""
+"""Database layer: PostgreSQL connection, operation history, statistics."""
